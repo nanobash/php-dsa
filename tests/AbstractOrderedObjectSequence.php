@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace ProjectX\DataStructure\Test;
+namespace Nanobash\DataStructures\Test;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use ProjectX\DataStructure\Queue;
-use ProjectX\DataStructure\Stack;
+use Nanobash\DataStructures\Queue;
+use Nanobash\DataStructures\Stack;
 
 class AbstractOrderedObjectSequence extends TestCase
 {

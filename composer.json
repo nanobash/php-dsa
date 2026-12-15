@@ -17,14 +17,14 @@
     },
     "autoload": {
         "psr-4": {
-            "ProjectX\\DataStructure\\": [
+            "Nanobash\\DataStructures\\": [
                 "src/"
             ]
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "ProjectX\\DataStructure\\Test\\": [
+            "Nanobash\\DataStructures\\Test\\": [
                 "tests/"
             ]
         }

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ProjectX\DataStructure;
+namespace Nanobash\DataStructures;
 
 use Countable;
-use ProjectX\DataStructure\Interfaces\AbstractOrderedObjectSequenceInterface;
+use Nanobash\DataStructures\Interfaces\AbstractOrderedObjectSequenceInterface;
 
 abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSequenceInterface, Countable
 {

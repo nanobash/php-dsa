@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ProjectX\DataStructure;
+namespace Nanobash\DataStructures;
 
-use ProjectX\DataStructure\Exceptions\LinkedListNodeNotFound;
-use ProjectX\DataStructure\Interfaces\LinkedListInterface;
+use Nanobash\DataStructures\Exceptions\LinkedListNodeNotFound;
+use Nanobash\DataStructures\Interfaces\LinkedListInterface;
 use Stringable;
 
 class LinkedList extends ListNode implements LinkedListInterface

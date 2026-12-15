@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace ProjectX\DataStructure\Test;
+namespace Nanobash\DataStructures\Test;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use ProjectX\DataStructure\ListNode;
+use Nanobash\DataStructures\ListNode;
 use ReflectionClass;
 use ReflectionException;
 

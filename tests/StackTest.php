@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace ProjectX\DataStructure\Test;
+namespace Nanobash\DataStructures\Test;
 
 use Generator;
 use PHPUnit\Framework\Attributes\DataProvider;
-use ProjectX\DataStructure\Stack;
+use Nanobash\DataStructures\Stack;
 
 class StackTest extends AbstractOrderedObjectSequence
 {

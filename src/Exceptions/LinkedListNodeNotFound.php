@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ProjectX\DataStructure\Exceptions;
+namespace Nanobash\DataStructures\Exceptions;
 
 use Exception;
 

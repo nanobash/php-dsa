@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ProjectX\DataStructure;
+namespace Nanobash\DataStructures;
 
 use Generator;
-use ProjectX\DataStructure\Interfaces\QueueInterface;
+use Nanobash\DataStructures\Interfaces\QueueInterface;
 
 /**
  * Data Structure: Queue
@@ -13,7 +13,7 @@ use ProjectX\DataStructure\Interfaces\QueueInterface;
  * Pros:
  *      Queues are advantageous for first in, first out (FIFO) policy.
  *
- * @package ProjectX\DataStructure
+ * @package Nanobash\DataStructures
  */
 class Queue extends AbstractOrderedObjectSequence implements QueueInterface
 {

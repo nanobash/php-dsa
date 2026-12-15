@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace ProjectX\DataStructure\Interfaces;
+namespace Nanobash\DataStructures\Interfaces;
 
-use ProjectX\DataStructure\ListNode;
+use Nanobash\DataStructures\ListNode;
 
 interface ListNodeInterface
 {
