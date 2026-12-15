@@ -21,7 +21,7 @@ interface AbstractOrderedObjectSequenceInterface
     public function getSequenceItems(): array;
 
     /**
-     * Sets items to the stack items list.
+     * Adds the items to the end in the given order. Array keys are ignored.
      *
      * @param array $items
      *

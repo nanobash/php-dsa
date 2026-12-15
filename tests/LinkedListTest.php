@@ -475,6 +475,39 @@ class LinkedListTest extends TestCase
         $this->linkedList->find(-1);
     }
 
+    public function testToStringForEmptyList(): void
+    {
+        $this->assertSame("Head -> NULL\nTail -> NULL", (string) $this->linkedList);
+    }
+
+    #[DataProvider('toStringProvider')]
+    public function testToString(mixed $data, string $expected): void
+    {
+        $this->linkedList->addLast($data)->addLast("last");
+
+        $this->assertSame("Head -> $expected\nTail -> last", (string) $this->linkedList);
+    }
+
+    public static function toStringProvider(): array
+    {
+        return [
+            "string" => ["foo", "foo"],
+            "number" => [25, "25"],
+            "stringable object" => [
+                new class {
+                    public function __toString(): string
+                    {
+                        return "bar";
+                    }
+                },
+                "bar",
+            ],
+            "array" => [["foo"], "array"],
+            "object" => [new \stdClass(), "stdClass"],
+            "closure" => [function () {}, "Closure"],
+        ];
+    }
+
     public function testGetAllForEmpty()
     {
         $this->assertEmpty($this->linkedList->getAll());

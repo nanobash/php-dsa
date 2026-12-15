@@ -6,6 +6,7 @@ namespace ProjectX\DataStructure;
 
 use ProjectX\DataStructure\Exceptions\LinkedListNodeNotFound;
 use ProjectX\DataStructure\Interfaces\LinkedListInterface;
+use Stringable;
 
 class LinkedList extends ListNode implements LinkedListInterface
 {
@@ -33,9 +34,9 @@ class LinkedList extends ListNode implements LinkedListInterface
     {
         $fmt = '';
 
-        $fmt .= "Head -> " . (null !== $this->head ? $this->head->getData() : "NULL");
+        $fmt .= "Head -> " . $this->describe($this->head);
         $fmt .= "\n";
-        $fmt .= "Tail -> " . (null !== $this->tail ? $this->tail->getData() : "NULL");
+        $fmt .= "Tail -> " . $this->describe($this->tail);
 
         return $fmt;
     }
@@ -283,5 +284,23 @@ class LinkedList extends ListNode implements LinkedListInterface
     public function count(): int
     {
         return $this->count;
+    }
+
+    /**
+     * Returns the data of the node as text, or its type if it can't be converted.
+     */
+    private function describe(?ListNode $node): string
+    {
+        if (null === $node) {
+            return "NULL";
+        }
+
+        $data = $node->getData();
+
+        if (null === $data || is_scalar($data) || $data instanceof Stringable) {
+            return (string) $data;
+        }
+
+        return get_debug_type($data);
     }
 }
