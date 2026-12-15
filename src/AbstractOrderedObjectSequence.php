@@ -12,21 +12,9 @@ abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSeq
 {
     protected $items = [];
 
-    protected $count = 0;
-
     public function __construct(array $items = [])
     {
         $this->items = $items;
-
-        $this->count = count($items);
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function peek()
-    {
-        return $this->items[$this->count - 1] ?? null;
     }
 
     /**
@@ -43,8 +31,6 @@ abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSeq
     public function setSequenceItems(array $items): AbstractOrderedObjectSequenceInterface
     {
         $this->items = array_merge($this->items, $items);
-
-        $this->count += count($items);
 
         return $this;
     }
@@ -88,9 +74,11 @@ abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSeq
      */
     public function offsetSet(mixed $offset, mixed $value): void
     {
-        ++$this->count;
-
-        $this->items[$offset] = $value;
+        if (null === $offset) {
+            $this->items[] = $value;
+        } else {
+            $this->items[$offset] = $value;
+        }
     }
 
     /**
@@ -106,6 +94,6 @@ abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSeq
      */
     public function count(): int
     {
-        return $this->count;
+        return count($this->items);
     }
 }

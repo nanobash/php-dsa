@@ -28,8 +28,6 @@ class Stack extends AbstractOrderedObjectSequence implements StackInterface
     {
         $this->items[] = $item;
 
-        ++$this->count;
-
         return $this;
     }
 
@@ -38,9 +36,15 @@ class Stack extends AbstractOrderedObjectSequence implements StackInterface
      */
     public function pop()
     {
-        --$this->count;
-
         return array_pop($this->items);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function peek()
+    {
+        return array_last($this->items);
     }
 
     /**
@@ -48,7 +52,7 @@ class Stack extends AbstractOrderedObjectSequence implements StackInterface
      */
     public function lifoGenerator(): Generator
     {
-        foreach ($this->reverseSequence()->getSequenceItems() as $item) {
+        foreach (array_reverse($this->items) as $item) {
             yield $item;
         }
     }

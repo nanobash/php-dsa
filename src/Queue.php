@@ -24,8 +24,6 @@ class Queue extends AbstractOrderedObjectSequence implements QueueInterface
     {
         $this->items[] = $item;
 
-        ++$this->count;
-
         return $this;
     }
 
@@ -34,9 +32,15 @@ class Queue extends AbstractOrderedObjectSequence implements QueueInterface
      */
     public function dequeue()
     {
-        --$this->count;
-
         return array_shift($this->items);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function peek()
+    {
+        return array_first($this->items);
     }
 
     /**

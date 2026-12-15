@@ -23,17 +23,6 @@ class AbstractOrderedObjectSequence extends TestCase
      * @param mixed ...$args
      */
     #[DataProvider('itemsProvider')]
-    public function testPeek(...$args): void
-    {
-        $this->seriesOfOrderedObjects->setSequenceItems($args);
-
-        $this->assertSame($args[$this->seriesOfOrderedObjects->count() - 1], $this->seriesOfOrderedObjects->peek(), "The peek() method does not return last item!");
-    }
-
-    /**
-     * @param mixed ...$args
-     */
-    #[DataProvider('itemsProvider')]
     public function testGetAndSetItems(...$args): void
     {
         $this->seriesOfOrderedObjects->setSequenceItems($args);
@@ -100,6 +89,36 @@ class AbstractOrderedObjectSequence extends TestCase
         $this->assertNull($this->seriesOfOrderedObjects->offsetGet(0), "The item should not exist, and should be a null!");
         $this->assertNull($this->seriesOfOrderedObjects->offsetGet(1), "The item should not exist, and should be a null!");
         $this->assertNull($this->seriesOfOrderedObjects->offsetGet(2), "The item should not exist, and should be a null!");
+    }
+
+    public function testOverwritingAnItemKeepsTheCount(): void
+    {
+        $this->seriesOfOrderedObjects->setSequenceItems(["foo", "bar"]);
+
+        $this->seriesOfOrderedObjects[0] = "new";
+
+        $this->assertSame(["new", "bar"], $this->seriesOfOrderedObjects->getSequenceItems());
+        $this->assertCount(2, $this->seriesOfOrderedObjects);
+    }
+
+    public function testAppendingWithArraySyntax(): void
+    {
+        $this->seriesOfOrderedObjects[] = "foo";
+        $this->seriesOfOrderedObjects[] = "bar";
+
+        $this->assertSame(["foo", "bar"], $this->seriesOfOrderedObjects->getSequenceItems());
+        $this->assertCount(2, $this->seriesOfOrderedObjects);
+    }
+
+    public function testUnsettingItemsUpdatesTheCount(): void
+    {
+        $this->seriesOfOrderedObjects->setSequenceItems(["foo", "bar", "fooBar"]);
+
+        unset($this->seriesOfOrderedObjects[2]);
+        $this->assertCount(2, $this->seriesOfOrderedObjects);
+
+        unset($this->seriesOfOrderedObjects[404]);
+        $this->assertCount(2, $this->seriesOfOrderedObjects);
     }
 
     /**
