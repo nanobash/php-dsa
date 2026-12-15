@@ -80,22 +80,18 @@ class AbstractOrderedObjectSequence extends TestCase
 
     public function testOffsetSetAndUnset()
     {
-        $this
-            ->seriesOfOrderedObjects
-            ->offsetSet(0, "foo")
-            ->offsetSet(1, "bar")
-            ->offsetSet(2, "fooBar");
+        $this->seriesOfOrderedObjects->offsetSet(0, "foo");
+        $this->seriesOfOrderedObjects->offsetSet(1, "bar");
+        $this->seriesOfOrderedObjects->offsetSet(2, "fooBar");
 
         $this->assertSame(3, $this->seriesOfOrderedObjects->count(), "The number of sequence elements should be 3!");
         $this->assertSame("foo", $this->seriesOfOrderedObjects->offsetGet(0), "The element should be 'foo'!");
         $this->assertSame("bar", $this->seriesOfOrderedObjects->offsetGet(1), "The element should be 'bar'!");
         $this->assertSame("fooBar", $this->seriesOfOrderedObjects->offsetGet(2), "The element should be 'fooBar'!");
 
-        $this
-            ->seriesOfOrderedObjects
-            ->offsetUnset(0)
-            ->offsetUnset(1)
-            ->offsetUnset(2);
+        $this->seriesOfOrderedObjects->offsetUnset(0);
+        $this->seriesOfOrderedObjects->offsetUnset(1);
+        $this->seriesOfOrderedObjects->offsetUnset(2);
 
         $this->assertNotTrue($this->seriesOfOrderedObjects->offsetExists(0));
         $this->assertNotTrue($this->seriesOfOrderedObjects->offsetExists(1));

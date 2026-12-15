@@ -70,7 +70,7 @@ abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSeq
     /**
      * @inheritDoc
      */
-    public function offsetExists($offset): bool
+    public function offsetExists(mixed $offset): bool
     {
         return isset($this->items[$offset]);
     }
@@ -78,7 +78,7 @@ abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSeq
     /**
      * @inheritDoc
      */
-    public function offsetGet($offset)
+    public function offsetGet(mixed $offset): mixed
     {
         return $this->items[$offset] ?? null;
     }
@@ -86,23 +86,19 @@ abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSeq
     /**
      * @inheritDoc
      */
-    public function offsetSet($offset, $value): self
+    public function offsetSet(mixed $offset, mixed $value): void
     {
         ++$this->count;
 
         $this->items[$offset] = $value;
-
-        return $this;
     }
 
     /**
      * @inheritDoc
      */
-    public function offsetUnset($offset): self
+    public function offsetUnset(mixed $offset): void
     {
         unset($this->items[$offset]);
-
-        return $this;
     }
 
     /**
