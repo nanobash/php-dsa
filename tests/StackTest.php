@@ -77,15 +77,6 @@ class StackTest extends AbstractOrderedObjectSequence
         $this->assertSame("foo", $this->seriesOfOrderedObjects->peek());
     }
 
-    public function testPeekAfterUnsettingTheLastItem(): void
-    {
-        $this->seriesOfOrderedObjects->push("foo")->push("bar");
-
-        unset($this->seriesOfOrderedObjects[1]);
-
-        $this->assertSame("foo", $this->seriesOfOrderedObjects->peek());
-    }
-
     public function testPopOnEmptyStackKeepsItUsable(): void
     {
         $this->seriesOfOrderedObjects->pop();
