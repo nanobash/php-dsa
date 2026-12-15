@@ -63,7 +63,7 @@ class LinkedList extends ListNode implements LinkedListInterface
      */
     public function find(int $index = 0, int $order = LinkedListInterface::ASC): ?ListNode
     {
-        if ($index >= $this->count) {
+        if ($index < 0 || $index >= $this->count) {
             throw new LinkedListNodeNotFound("LinkedList node not found!");
         }
 
@@ -97,14 +97,24 @@ class LinkedList extends ListNode implements LinkedListInterface
             $newListNode->setNext($current);
             $newListNode->setPrevious($currentPrevious);
             $current->setPrevious($newListNode);
-            $currentPrevious->setNext($newListNode);
+
+            if (null !== $currentPrevious) {
+                $currentPrevious->setNext($newListNode);
+            } else {
+                $this->head = $newListNode;
+            }
         } else {
             $currentNext = $current->getNext();
 
             $newListNode->setNext($currentNext);
             $newListNode->setPrevious($current);
             $current->setNext($newListNode);
-            $currentNext->setPrevious($newListNode);
+
+            if (null !== $currentNext) {
+                $currentNext->setPrevious($newListNode);
+            } else {
+                $this->tail = $newListNode;
+            }
         }
 
         $newListNode->setOrderIndex($this->getOrderIndex());
@@ -129,8 +139,17 @@ class LinkedList extends ListNode implements LinkedListInterface
         $previous = $current->getPrevious();
         $next = $current->getNext();
 
-        $previous->setNext($next);
-        $next->setPrevious($previous);
+        if (null !== $previous) {
+            $previous->setNext($next);
+        } else {
+            $this->head = $next;
+        }
+
+        if (null !== $next) {
+            $next->setPrevious($previous);
+        } else {
+            $this->tail = $previous;
+        }
 
         --$this->count;
 
