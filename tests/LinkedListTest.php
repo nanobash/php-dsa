@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ProjectX\DataStructure\Test;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ProjectX\DataStructure\Exceptions\LinkedListNodeNotFound;
 use ProjectX\DataStructure\Interfaces\LinkedListInterface;
@@ -25,10 +26,9 @@ class LinkedListTest extends TestCase
     }
 
     /**
-     * @dataProvider elementsListProvider
-     *
      * @param $data
      */
+    #[DataProvider('elementsListProvider')]
     public function testConstructor($data)
     {
         $this->linkedList = new ListNode($data);
@@ -418,7 +418,7 @@ class LinkedListTest extends TestCase
         $this->assertEmpty($this->linkedList->getAll());
     }
 
-    public function elementsListProvider(): array
+    public static function elementsListProvider(): array
     {
         return [
             [function () {return new \stdClass();}],

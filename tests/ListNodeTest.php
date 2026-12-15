@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ProjectX\DataStructure\Test;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ProjectX\DataStructure\ListNode;
 use ReflectionClass;
@@ -24,10 +25,9 @@ class ListNodeTest extends TestCase
     }
 
     /**
-     * @dataProvider listNodeProvider
-     *
      * @param mixed $data
      */
+    #[DataProvider('listNodeProvider')]
     public function testConstructorSetDataGetData($data)
     {
         $this->node = new ListNode($data);
@@ -42,10 +42,9 @@ class ListNodeTest extends TestCase
     }
 
     /**
-     * @dataProvider listNodeProvider
-     *
      * @param mixed $data
      */
+    #[DataProvider('listNodeProvider')]
     public function testSetDataGetDataAndCount($data)
     {
         $this->node->setData($data);
@@ -69,7 +68,6 @@ class ListNodeTest extends TestCase
 
         $reflection = new ReflectionClass($this->node);
         $method = $reflection->getMethod("setNext");
-        $method->setAccessible(true);
 
         $method->invoke($this->node, $newNode);
 
@@ -85,7 +83,6 @@ class ListNodeTest extends TestCase
 
         $reflection = new ReflectionClass($this->node);
         $method = $reflection->getMethod("setPrevious");
-        $method->setAccessible(true);
 
         $method->invoke($this->node, $newNode);
 
@@ -99,14 +96,13 @@ class ListNodeTest extends TestCase
     {
         $reflection = new ReflectionClass($this->node);
         $method = $reflection->getMethod("setOrderIndex");
-        $method->setAccessible(true);
 
         $method->invoke($this->node, 9);
 
         $this->assertSame(9, $this->node->getOrderIndex());
     }
 
-    public function listNodeProvider(): array
+    public static function listNodeProvider(): array
     {
         return [
             [function () {return new \stdClass();}],
