@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ProjectX\DataStructure\Test;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ProjectX\DataStructure\Queue;
 
 class QueueTest extends AbstractOrderedObjectSequence
@@ -20,10 +21,9 @@ class QueueTest extends AbstractOrderedObjectSequence
     }
 
     /**
-     * @dataProvider itemsProvider
-     *
      * @param mixed ...$args
      */
+    #[DataProvider('itemsProvider')]
     public function testStackConstructor(...$args)
     {
         if (null !== $this->seriesOfOrderedObjects) {
@@ -43,22 +43,21 @@ class QueueTest extends AbstractOrderedObjectSequence
     }
 
     /**
-     * @dataProvider itemsProvider
-     *
      * @param mixed $foo
      * @param mixed $bar
      * @param mixed $fooBar
+     * @param mixed ...$rest
      */
-    public function testEnqueueNotEmpty($foo, $bar, $fooBar): void
+    #[DataProvider('itemsProvider')]
+    public function testEnqueueNotEmpty($foo, $bar, $fooBar, ...$rest): void
     {
         $this->assertNotEmpty($this->seriesOfOrderedObjects->setSequenceItems([$foo, $bar, $fooBar]), "The stack is empty!");
     }
 
     /**
-     * @dataProvider itemsProvider
-     *
      * @param array ...$args
      */
+    #[DataProvider('itemsProvider')]
     public function testEnqueue(...$args): void
     {
         foreach ($args as $arg) {
@@ -75,10 +74,9 @@ class QueueTest extends AbstractOrderedObjectSequence
     }
 
     /**
-     * @dataProvider itemsProvider
-     *
      * @param mixed ...$args
      */
+    #[DataProvider('itemsProvider')]
     public function testDequeue(...$args): void
     {
         $this->seriesOfOrderedObjects->setSequenceItems($args);
@@ -92,10 +90,9 @@ class QueueTest extends AbstractOrderedObjectSequence
     }
 
     /**
-     * @dataProvider itemsProvider
-     *
      * @param mixed ...$args
      */
+    #[DataProvider('itemsProvider')]
     public function testLifoGenerator(...$args): void
     {
         $this->seriesOfOrderedObjects->setSequenceItems($args);

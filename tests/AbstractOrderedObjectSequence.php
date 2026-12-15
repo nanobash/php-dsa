@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ProjectX\DataStructure\Test;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ProjectX\DataStructure\Queue;
 use ProjectX\DataStructure\Stack;
@@ -19,10 +20,9 @@ class AbstractOrderedObjectSequence extends TestCase
     }
 
     /**
-     * @dataProvider itemsProvider
-     *
      * @param mixed ...$args
      */
+    #[DataProvider('itemsProvider')]
     public function testPeek(...$args): void
     {
         $this->seriesOfOrderedObjects->setSequenceItems($args);
@@ -31,10 +31,9 @@ class AbstractOrderedObjectSequence extends TestCase
     }
 
     /**
-     * @dataProvider itemsProvider
-     *
      * @param mixed ...$args
      */
+    #[DataProvider('itemsProvider')]
     public function testGetAndSetItems(...$args): void
     {
         $this->seriesOfOrderedObjects->setSequenceItems($args);
@@ -44,10 +43,9 @@ class AbstractOrderedObjectSequence extends TestCase
     }
 
     /**
-     * @dataProvider itemsProvider
-     *
      * @param mixed ...$args
      */
+    #[DataProvider('itemsProvider')]
     public function testReverseStack(...$args): void
     {
         $this->seriesOfOrderedObjects->setSequenceItems($args);
@@ -109,10 +107,9 @@ class AbstractOrderedObjectSequence extends TestCase
     }
 
     /**
-     * @dataProvider itemsProvider
-     *
      * @param mixed ...$args
      */
+    #[DataProvider('itemsProvider')]
     public function testCount(...$args): void
     {
         $length = count($args);
@@ -126,7 +123,7 @@ class AbstractOrderedObjectSequence extends TestCase
     /**
      * @return array
      */
-    public function itemsProvider(): array
+    public static function itemsProvider(): array
     {
         return [
             [0, null, '', "foo", false, function () {return "closure";}, 7],
