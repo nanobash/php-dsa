@@ -46,6 +46,17 @@ class AbstractOrderedObjectSequence extends TestCase
         $this->assertSame(["foo", "bar"], $sequence->getSequenceItems());
     }
 
+    public function testCloneIsIndependent(): void
+    {
+        $this->seriesOfOrderedObjects->addItems(["foo", "bar"]);
+
+        $clone = clone $this->seriesOfOrderedObjects;
+        $clone->addItems(["new"]);
+
+        $this->assertSame(["foo", "bar"], $this->seriesOfOrderedObjects->getSequenceItems());
+        $this->assertSame(["foo", "bar", "new"], $clone->getSequenceItems());
+    }
+
     public function testEmpty(): void
     {
         $this->assertTrue($this->seriesOfOrderedObjects->isEmpty(), "The ordered object sequence is not empty!");
