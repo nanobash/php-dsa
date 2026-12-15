@@ -8,7 +8,7 @@ use Nanobash\DataStructures\Exceptions\LinkedListNodeNotFound;
 use Nanobash\DataStructures\Interfaces\LinkedListInterface;
 use Stringable;
 
-class LinkedList extends ListNode implements LinkedListInterface
+class LinkedList implements LinkedListInterface, Stringable
 {
     private ?ListNode $head = null;
 
@@ -16,9 +16,16 @@ class LinkedList extends ListNode implements LinkedListInterface
 
     private int $count = 0;
 
-    public function __construct(mixed $data = null)
+    private int $nextOrderIndex = 1;
+
+    /**
+     * @param array<mixed> $items Items to add in the given order. Array keys are ignored.
+     */
+    public function __construct(array $items = [])
     {
-        parent::__construct($data);
+        foreach ($items as $item) {
+            $this->addLast($item);
+        }
     }
 
     public function __toString(): string
@@ -105,9 +112,9 @@ class LinkedList extends ListNode implements LinkedListInterface
             }
         }
 
-        $newListNode->setOrderIndex($this->getOrderIndex());
+        $newListNode->setOrderIndex($this->nextOrderIndex);
 
-        $this->increaseOrderIndex();
+        ++$this->nextOrderIndex;
         ++$this->count;
 
         return $this;
@@ -150,7 +157,7 @@ class LinkedList extends ListNode implements LinkedListInterface
         $newListNode = new ListNode($data);
 
         $newListNode->setNext($this->head);
-        $newListNode->setOrderIndex($this->getOrderIndex());
+        $newListNode->setOrderIndex($this->nextOrderIndex);
 
         if (null !== $this->head) {
             $this->head->setPrevious($newListNode);
@@ -162,7 +169,7 @@ class LinkedList extends ListNode implements LinkedListInterface
 
         $this->head = $newListNode;
 
-        $this->increaseOrderIndex();
+        ++$this->nextOrderIndex;
         ++$this->count;
 
         return $this;
@@ -202,7 +209,7 @@ class LinkedList extends ListNode implements LinkedListInterface
         $newListNode = new ListNode($data);
 
         $newListNode->setPrevious($this->tail);
-        $newListNode->setOrderIndex($this->getOrderIndex());
+        $newListNode->setOrderIndex($this->nextOrderIndex);
 
         if (null !== $this->tail) {
             $this->tail->setNext($newListNode);
@@ -214,7 +221,7 @@ class LinkedList extends ListNode implements LinkedListInterface
 
         $this->tail = $newListNode;
 
-        $this->increaseOrderIndex();
+        ++$this->nextOrderIndex;
         ++$this->count;
 
         return $this;

@@ -7,8 +7,6 @@ namespace Nanobash\DataStructures\Test;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Nanobash\DataStructures\ListNode;
-use ReflectionClass;
-use ReflectionException;
 
 class ListNodeTest extends TestCase
 {
@@ -59,45 +57,27 @@ class ListNodeTest extends TestCase
         $this->assertSame(1, $this->node->getOrderIndex());
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function testSetNext()
     {
         $newNode = new ListNode("foo");
 
-        $reflection = new ReflectionClass($this->node);
-        $method = $reflection->getMethod("setNext");
-
-        $method->invoke($this->node, $newNode);
+        $this->node->setNext($newNode);
 
         $this->assertSame("foo", $this->node->getNext()->getData());
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function testSetPrevious()
     {
         $newNode = new ListNode("bar");
 
-        $reflection = new ReflectionClass($this->node);
-        $method = $reflection->getMethod("setPrevious");
-
-        $method->invoke($this->node, $newNode);
+        $this->node->setPrevious($newNode);
 
         $this->assertSame("bar", $this->node->getPrevious()->getData());
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function testSetInsertOrderIndex()
     {
-        $reflection = new ReflectionClass($this->node);
-        $method = $reflection->getMethod("setOrderIndex");
-
-        $method->invoke($this->node, 9);
+        $this->node->setOrderIndex(9);
 
         $this->assertSame(9, $this->node->getOrderIndex());
     }
