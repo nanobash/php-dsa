@@ -48,33 +48,32 @@ class ListNode implements ListNodeInterface
         return $this->orderIndex;
     }
 
-    protected function setNext(?ListNode $listNode): ListNode
+    /**
+     * @internal Only LinkedList should call this, because it keeps the links consistent.
+     */
+    public function setNext(?ListNode $listNode): ListNode
     {
         $this->next = $listNode;
 
         return $this;
     }
 
-    protected function setPrevious(?ListNode $listNode): ListNode
+    /**
+     * @internal Only LinkedList should call this, because it keeps the links consistent.
+     */
+    public function setPrevious(?ListNode $listNode): ListNode
     {
         $this->previous = $listNode;
 
         return $this;
     }
 
-    protected function setOrderIndex(int $orderIndex): ListNode
+    /**
+     * @internal Only LinkedList should call this, because it keeps the order consistent.
+     */
+    public function setOrderIndex(int $orderIndex): ListNode
     {
         $this->orderIndex = $orderIndex;
-
-        return $this;
-    }
-
-    /**
-     * Increases order index of the linkedList element.
-     */
-    protected function increaseOrderIndex(): ListNode
-    {
-        ++$this->orderIndex;
 
         return $this;
     }

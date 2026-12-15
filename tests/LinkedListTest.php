@@ -8,7 +8,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Nanobash\DataStructures\Exceptions\LinkedListNodeNotFound;
 use Nanobash\DataStructures\LinkedList;
-use Nanobash\DataStructures\ListNode;
 use Nanobash\DataStructures\Order;
 
 class LinkedListTest extends TestCase
@@ -25,21 +24,19 @@ class LinkedListTest extends TestCase
         $this->linkedList = null;
     }
 
-    /**
-     * @param $data
-     */
-    #[DataProvider('elementsListProvider')]
-    public function testConstructor($data)
+    public function testConstructorAddsItemsInOrder(): void
     {
-        $this->linkedList = new ListNode($data);
+        $this->linkedList = new LinkedList(["x" => "a", "y" => "b", "z" => "c"]);
 
-        if ($data === null) {
-            $this->assertNull($this->linkedList->getData());
-        } else {
-            $this->assertNotNull($this->linkedList->getData());
-        }
+        $this->assertListContains(["a", "b", "c"]);
+        $this->assertSame([1 => "a", 2 => "b", 3 => "c"], $this->linkedList->getAll());
+    }
 
-        $this->assertSame($data, $this->linkedList->getData());
+    public function testConstructorWithoutItems(): void
+    {
+        $this->linkedList = new LinkedList();
+
+        $this->assertListContains([]);
     }
 
     /**
@@ -511,21 +508,6 @@ class LinkedListTest extends TestCase
     public function testGetAllForEmpty()
     {
         $this->assertEmpty($this->linkedList->getAll());
-    }
-
-    public static function elementsListProvider(): array
-    {
-        return [
-            [function () {return new \stdClass();}],
-            [null],
-            [25],
-            ["foo"],
-            [true],
-            [0],
-            [''],
-            [40.404],
-            [[]],
-        ];
     }
 
     /**
