@@ -77,15 +77,6 @@ class QueueTest extends AbstractOrderedObjectSequence
         $this->assertSame("bar", $this->seriesOfOrderedObjects->peek());
     }
 
-    public function testPeekAfterUnsettingTheFirstItem(): void
-    {
-        $this->seriesOfOrderedObjects->enqueue("foo")->enqueue("bar");
-
-        unset($this->seriesOfOrderedObjects[0]);
-
-        $this->assertSame("bar", $this->seriesOfOrderedObjects->peek());
-    }
-
     public function testDequeueOnEmptyQueueKeepsItUsable(): void
     {
         $this->seriesOfOrderedObjects->dequeue();

@@ -30,13 +30,6 @@ interface AbstractOrderedObjectSequenceInterface
     public function setSequenceItems(array $items): self;
 
     /**
-     * Reverse the items of the stack.
-     *
-     * @return $this
-     */
-    public function reverseSequence(): self;
-
-    /**
      * Returns bool based on whether the stack is empty or not.
      *
      * @return bool
