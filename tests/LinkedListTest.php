@@ -413,6 +413,68 @@ class LinkedListTest extends TestCase
         $this->linkedList->deleteLast();
     }
 
+    public function testAddBeforeHead(): void
+    {
+        $this->linkedList->addLast("a")->addLast("b");
+
+        $this->linkedList->add("new", 0);
+
+        $this->assertListContains(["new", "a", "b"]);
+    }
+
+    public function testAddAfterTail(): void
+    {
+        $this->linkedList->addLast("a")->addLast("b");
+
+        $this->linkedList->add("new", 1, LinkedListInterface::ASC, false);
+
+        $this->assertListContains(["a", "b", "new"]);
+    }
+
+    /**
+     * @param string[] $expected
+     */
+    #[DataProvider('deleteProvider')]
+    public function testDelete(int $index, int $order, array $expected): void
+    {
+        $this->linkedList->addLast("a")->addLast("b")->addLast("c");
+
+        $this->linkedList->delete($index, $order);
+
+        $this->assertListContains($expected);
+    }
+
+    public static function deleteProvider(): array
+    {
+        return [
+            "head" => [0, LinkedListInterface::ASC, ["b", "c"]],
+            "middle" => [1, LinkedListInterface::ASC, ["a", "c"]],
+            "tail" => [2, LinkedListInterface::ASC, ["a", "b"]],
+            "tail in descending order" => [0, LinkedListInterface::DESC, ["a", "b"]],
+            "head in descending order" => [2, LinkedListInterface::DESC, ["b", "c"]],
+        ];
+    }
+
+    public function testDeleteOnlyElement(): void
+    {
+        $this->linkedList->addLast("a");
+
+        $this->linkedList->delete(0);
+
+        $this->assertListContains([]);
+        $this->assertNull($this->linkedList->getHead());
+        $this->assertNull($this->linkedList->getTail());
+    }
+
+    public function testFindWithNegativeIndex(): void
+    {
+        $this->linkedList->addLast("a");
+
+        $this->expectException(LinkedListNodeNotFound::class);
+
+        $this->linkedList->find(-1);
+    }
+
     public function testGetAllForEmpty()
     {
         $this->assertEmpty($this->linkedList->getAll());
@@ -431,6 +493,20 @@ class LinkedListTest extends TestCase
             [40.404],
             [[]],
         ];
+    }
+
+    /**
+     * Checks the links in both directions, the head, the tail and the count.
+     *
+     * @param string[] $expected
+     */
+    private function assertListContains(array $expected): void
+    {
+        $this->assertSame($expected, array_values($this->linkedList->getAll(LinkedListInterface::ASC)));
+        $this->assertSame(array_reverse($expected), array_values($this->linkedList->getAll(LinkedListInterface::DESC)));
+        $this->assertSame($expected[0] ?? null, $this->linkedList->getHead()?->getData());
+        $this->assertSame($expected[count($expected) - 1] ?? null, $this->linkedList->getTail()?->getData());
+        $this->assertSame(count($expected), $this->linkedList->count());
     }
 
     private function setUpLinkedList()
