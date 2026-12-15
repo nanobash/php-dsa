@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace ProjectX\DataStructure\Test;
+namespace Nanobash\DataStructures\Test;
 
 use Generator;
 use PHPUnit\Framework\Attributes\DataProvider;
-use ProjectX\DataStructure\Queue;
+use Nanobash\DataStructures\Queue;
 
 class QueueTest extends AbstractOrderedObjectSequence
 {

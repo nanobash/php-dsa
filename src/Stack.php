@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ProjectX\DataStructure;
+namespace Nanobash\DataStructures;
 
 use Generator;
-use ProjectX\DataStructure\Interfaces\StackInterface;
+use Nanobash\DataStructures\Interfaces\StackInterface;
 
 /**
  * Data Structure: Stack
@@ -17,7 +17,7 @@ use ProjectX\DataStructure\Interfaces\StackInterface;
  *          very little time, often O(1) constant time.
  *      Stacks are advantageous for last in, first out (LIFO) policy.
  *
- * @package ProjectX\DataStructure
+ * @package Nanobash\DataStructures
  */
 class Stack extends AbstractOrderedObjectSequence implements StackInterface
 {

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace ProjectX\DataStructure\Interfaces;
+namespace Nanobash\DataStructures\Interfaces;
 
 use Countable;
-use ProjectX\DataStructure\LinkedList;
-use ProjectX\DataStructure\ListNode;
+use Nanobash\DataStructures\LinkedList;
+use Nanobash\DataStructures\ListNode;
 
 /**
  * Doubly LinkedList interface.
  *
- * @package ProjectX\DataStructure\Interfaces
+ * @package Nanobash\DataStructures\Interfaces
  */
 interface LinkedListInterface extends Countable
 {
