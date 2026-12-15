@@ -11,23 +11,17 @@ interface StackInterface
     /**
      * Pushes item to the stack.
      *
-     * @param $item
-     *
      * @return $this
      */
-    public function push($item): self;
+    public function push(mixed $item): self;
 
     /**
-     * Pops off item from the end of the stack.
-     *
-     * @return mixed
+     * Pops off item from the end of the stack, or returns null if it is empty.
      */
-    public function pop();
+    public function pop(): mixed;
 
     /**
      * Yields generator instance.
-     *
-     * @return Generator
      */
     public function lifoGenerator(): Generator;
 }

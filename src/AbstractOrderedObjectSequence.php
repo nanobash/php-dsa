@@ -9,8 +9,12 @@ use Nanobash\DataStructures\Interfaces\AbstractOrderedObjectSequenceInterface;
 
 abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSequenceInterface, Countable
 {
-    protected $items = [];
+    /** @var list<mixed> */
+    protected array $items;
 
+    /**
+     * @param array<mixed> $items
+     */
     public function __construct(array $items = [])
     {
         $this->items = array_values($items);
@@ -27,7 +31,7 @@ abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSeq
     /**
      * @inheritDoc
      */
-    public function setSequenceItems(array $items): AbstractOrderedObjectSequenceInterface
+    public function addItems(array $items): AbstractOrderedObjectSequenceInterface
     {
         $this->items = array_merge($this->items, array_values($items));
 

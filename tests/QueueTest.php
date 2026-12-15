@@ -51,7 +51,7 @@ class QueueTest extends AbstractOrderedObjectSequence
     #[DataProvider('itemsProvider')]
     public function testEnqueueNotEmpty($foo, $bar, $fooBar, ...$rest): void
     {
-        $this->assertNotEmpty($this->seriesOfOrderedObjects->setSequenceItems([$foo, $bar, $fooBar]), "The stack is empty!");
+        $this->assertNotEmpty($this->seriesOfOrderedObjects->addItems([$foo, $bar, $fooBar]), "The stack is empty!");
     }
 
     /**
@@ -100,7 +100,7 @@ class QueueTest extends AbstractOrderedObjectSequence
     #[DataProvider('itemsProvider')]
     public function testDequeue(...$args): void
     {
-        $this->seriesOfOrderedObjects->setSequenceItems($args);
+        $this->seriesOfOrderedObjects->addItems($args);
 
         $actual = array_shift($args);
         $expected = $this->seriesOfOrderedObjects->dequeue();
@@ -116,7 +116,7 @@ class QueueTest extends AbstractOrderedObjectSequence
     #[DataProvider('itemsProvider')]
     public function testLifoGenerator(...$args): void
     {
-        $this->seriesOfOrderedObjects->setSequenceItems($args);
+        $this->seriesOfOrderedObjects->addItems($args);
 
         $generator = $this->seriesOfOrderedObjects->fifoGenerator();
 

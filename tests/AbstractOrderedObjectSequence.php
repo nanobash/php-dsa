@@ -25,7 +25,7 @@ class AbstractOrderedObjectSequence extends TestCase
     #[DataProvider('itemsProvider')]
     public function testGetAndSetItems(...$args): void
     {
-        $this->seriesOfOrderedObjects->setSequenceItems($args);
+        $this->seriesOfOrderedObjects->addItems($args);
 
         $this->assertSame($args, $this->seriesOfOrderedObjects->getSequenceItems(), "The ordered object sequence does not container correct items!");
         $this->assertNotTrue($this->seriesOfOrderedObjects->isEmpty(), "The ordered objects sequence is not empty!");
@@ -33,8 +33,8 @@ class AbstractOrderedObjectSequence extends TestCase
 
     public function testAddingItemsIgnoresTheirKeys(): void
     {
-        $this->seriesOfOrderedObjects->setSequenceItems(["a" => "foo", "b" => "bar"]);
-        $this->seriesOfOrderedObjects->setSequenceItems(["a" => "new"]);
+        $this->seriesOfOrderedObjects->addItems(["a" => "foo", "b" => "bar"]);
+        $this->seriesOfOrderedObjects->addItems(["a" => "new"]);
 
         $this->assertSame(["foo", "bar", "new"], $this->seriesOfOrderedObjects->getSequenceItems());
     }
@@ -59,8 +59,8 @@ class AbstractOrderedObjectSequence extends TestCase
     {
         $length = count($args);
 
-        $this->seriesOfOrderedObjects->setSequenceItems([1, true, '', (new \stdClass()), 1.4, function() {}, "/stuff/"]);
-        $this->seriesOfOrderedObjects->setSequenceItems($args);
+        $this->seriesOfOrderedObjects->addItems([1, true, '', (new \stdClass()), 1.4, function() {}, "/stuff/"]);
+        $this->seriesOfOrderedObjects->addItems($args);
 
         $this->assertSame($args[$length - 1] + 7, $this->seriesOfOrderedObjects->count());
     }

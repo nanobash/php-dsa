@@ -20,7 +20,7 @@ class Queue extends AbstractOrderedObjectSequence implements QueueInterface
     /**
      * @inheritDoc
      */
-    public function enqueue($item): QueueInterface
+    public function enqueue(mixed $item): QueueInterface
     {
         $this->items[] = $item;
 
@@ -30,7 +30,7 @@ class Queue extends AbstractOrderedObjectSequence implements QueueInterface
     /**
      * @inheritDoc
      */
-    public function dequeue()
+    public function dequeue(): mixed
     {
         return array_shift($this->items);
     }
@@ -38,7 +38,7 @@ class Queue extends AbstractOrderedObjectSequence implements QueueInterface
     /**
      * @inheritDoc
      */
-    public function peek()
+    public function peek(): mixed
     {
         return array_first($this->items);
     }

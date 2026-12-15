@@ -11,23 +11,17 @@ interface QueueInterface
     /**
      * Enqueues item to the Queue.
      *
-     * @param mixed $item
-     *
-     * @return QueueInterface
+     * @return $this
      */
-    public function enqueue($item): QueueInterface;
+    public function enqueue(mixed $item): QueueInterface;
 
     /**
-     * Dequeues item from the Queue.
-     *
-     * @return mixed
+     * Dequeues item from the front of the Queue, or returns null if it is empty.
      */
-    public function dequeue();
-    
+    public function dequeue(): mixed;
+
     /**
      * Yields generator instance.
-     *
-     * @return Generator
      */
     public function fifoGenerator(): Generator;
 }

@@ -10,26 +10,17 @@ use Stringable;
 
 class LinkedList extends ListNode implements LinkedListInterface
 {
-    /** @var ListNode|null */
-    private $head = null;
+    private ?ListNode $head = null;
 
-    /** @var ListNode|null */
-    private $tail = null;
+    private ?ListNode $tail = null;
 
-    /** @var int */
-    private $count = 0;
+    private int $count = 0;
 
-    /**
-     * @param null $data
-     */
-    public function __construct($data = null)
+    public function __construct(mixed $data = null)
     {
         parent::__construct($data);
     }
 
-    /**
-     * @return string
-     */
     public function __toString(): string
     {
         $fmt = '';
@@ -62,21 +53,19 @@ class LinkedList extends ListNode implements LinkedListInterface
      *
      * @throws LinkedListNodeNotFound
      */
-    public function find(int $index = 0, int $order = LinkedListInterface::ASC): ?ListNode
+    public function find(int $index = 0, Order $order = Order::Asc): ListNode
     {
         if ($index < 0 || $index >= $this->count) {
             throw new LinkedListNodeNotFound("LinkedList node not found!");
         }
 
-        $pointer = $order === LinkedListInterface::ASC ? $this->head : $this->tail;
+        $pointer = $order === Order::Asc ? $this->head : $this->tail;
 
-        do {
-            if ($index === 0) {
-                return $pointer;
-            }
+        for (; $index > 0; --$index) {
+            $pointer = $order === Order::Asc ? $pointer->getNext() : $pointer->getPrevious();
+        }
 
-            --$index;
-        } while (null !== ($pointer = $order === LinkedListInterface::ASC ? $pointer->getNext() : $pointer->getPrevious()));
+        return $pointer;
     }
 
     /**
@@ -84,11 +73,9 @@ class LinkedList extends ListNode implements LinkedListInterface
      *
      * @throws LinkedListNodeNotFound
      */
-    public function add($data, int $index = 0, int $order = LinkedListInterface::ASC, bool $before = true): ?LinkedListInterface
+    public function add(mixed $data, int $index = 0, Order $order = Order::Asc, bool $before = true): LinkedListInterface
     {
-        if (null === ($current = $this->find($index, $order))) {
-            throw new LinkedListNodeNotFound("LinkedList node not found!");
-        }
+        $current = $this->find($index, $order);
 
         $newListNode = new ListNode($data);
 
@@ -131,11 +118,9 @@ class LinkedList extends ListNode implements LinkedListInterface
      *
      * @throws LinkedListNodeNotFound
      */
-    public function delete(int $index, int $order = LinkedListInterface::ASC): LinkedListInterface
+    public function delete(int $index, Order $order = Order::Asc): LinkedListInterface
     {
-        if (null === ($current = $this->find($index, $order))) {
-            throw new LinkedListNodeNotFound("LinkedList node not found!");
-        }
+        $current = $this->find($index, $order);
 
         $previous = $current->getPrevious();
         $next = $current->getNext();
@@ -160,7 +145,7 @@ class LinkedList extends ListNode implements LinkedListInterface
     /**
      * @inheritDoc
      */
-    public function addFirst($data): LinkedListInterface
+    public function addFirst(mixed $data): LinkedListInterface
     {
         $newListNode = new ListNode($data);
 
@@ -212,7 +197,7 @@ class LinkedList extends ListNode implements LinkedListInterface
     /**
      * @inheritDoc
      */
-    public function addLast($data): LinkedListInterface
+    public function addLast(mixed $data): LinkedListInterface
     {
         $newListNode = new ListNode($data);
 
@@ -236,7 +221,7 @@ class LinkedList extends ListNode implements LinkedListInterface
     }
 
     /**
-     * @return LinkedListInterface
+     * @inheritDoc
      *
      * @throws LinkedListNodeNotFound
      */
@@ -264,7 +249,7 @@ class LinkedList extends ListNode implements LinkedListInterface
     /**
      * @inheritDoc
      */
-    public function getAll(int $order = LinkedListInterface::ASC): array
+    public function getAll(Order $order = Order::Asc): array
     {
         if (null === $this->head) {
             return [];
@@ -272,11 +257,11 @@ class LinkedList extends ListNode implements LinkedListInterface
 
         $list = [];
 
-        $pointer = $order === LinkedListInterface::ASC ? $this->head : $this->tail;
+        $pointer = $order === Order::Asc ? $this->head : $this->tail;
 
         do {
             $list[$pointer->getOrderIndex()] = $pointer->getData();
-        } while (null !== ($pointer = $order === LinkedListInterface::ASC ? $pointer->getNext() : $pointer->getPrevious()));
+        } while (null !== ($pointer = $order === Order::Asc ? $pointer->getNext() : $pointer->getPrevious()));
 
         return $list;
     }

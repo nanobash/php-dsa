@@ -51,7 +51,7 @@ class StackTest extends AbstractOrderedObjectSequence
     #[DataProvider('itemsProvider')]
     public function testPushNotEmpty($foo, $bar, $fooBar, ...$rest): void
     {
-        $this->assertNotEmpty($this->seriesOfOrderedObjects->setSequenceItems([$foo, $bar, $fooBar]), "The stack is empty!");
+        $this->assertNotEmpty($this->seriesOfOrderedObjects->addItems([$foo, $bar, $fooBar]), "The stack is empty!");
     }
 
     /**
@@ -109,7 +109,7 @@ class StackTest extends AbstractOrderedObjectSequence
     #[DataProvider('itemsProvider')]
     public function testPop(...$args): void
     {
-        $this->seriesOfOrderedObjects->setSequenceItems($args);
+        $this->seriesOfOrderedObjects->addItems($args);
 
         $actual = array_pop($args);
         $expected = $this->seriesOfOrderedObjects->pop();
@@ -125,7 +125,7 @@ class StackTest extends AbstractOrderedObjectSequence
     #[DataProvider('itemsProvider')]
     public function testLifoGenerator(...$args): void
     {
-        $this->seriesOfOrderedObjects->setSequenceItems($args);
+        $this->seriesOfOrderedObjects->addItems($args);
 
         $generator = $this->seriesOfOrderedObjects->lifoGenerator();
 
