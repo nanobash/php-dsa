@@ -24,7 +24,7 @@ class Stack extends AbstractOrderedObjectSequence implements StackInterface
     /**
      * @inheritDoc
      */
-    public function push($item): StackInterface
+    public function push(mixed $item): StackInterface
     {
         $this->items[] = $item;
 
@@ -34,7 +34,7 @@ class Stack extends AbstractOrderedObjectSequence implements StackInterface
     /**
      * @inheritDoc
      */
-    public function pop()
+    public function pop(): mixed
     {
         return array_pop($this->items);
     }
@@ -42,7 +42,7 @@ class Stack extends AbstractOrderedObjectSequence implements StackInterface
     /**
      * @inheritDoc
      */
-    public function peek()
+    public function peek(): mixed
     {
         return array_last($this->items);
     }

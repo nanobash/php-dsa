@@ -5,102 +5,76 @@ declare(strict_types=1);
 namespace Nanobash\DataStructures\Interfaces;
 
 use Countable;
-use Nanobash\DataStructures\LinkedList;
+use Nanobash\DataStructures\Exceptions\LinkedListNodeNotFound;
 use Nanobash\DataStructures\ListNode;
+use Nanobash\DataStructures\Order;
 
 /**
  * Doubly LinkedList interface.
- *
- * @package Nanobash\DataStructures\Interfaces
  */
 interface LinkedListInterface extends Countable
 {
-    public const ASC = 1;
-
-    public const DESC = 2;
-
     /**
      * Returns the head of the LinkedList.
-     *
-     * @return ListNode|null
      */
     public function getHead(): ?ListNode;
 
     /**
      * Returns the tail of the LinkedList.
-     *
-     * @return ListNode|null
      */
     public function getTail(): ?ListNode;
 
     /**
-     * @param $data
-     * @param int $index
-     * @param int $order
-     * @param bool $before
+     * Adds an element next to the one at the specified index.
      *
-     * @return LinkedListInterface|null
+     * The order only decides from which end the index is counted: "before" is always the side closer to the head.
+     *
+     * @throws LinkedListNodeNotFound
      */
-    public function add($data, int $index = 0, int $order = LinkedList::ASC, bool $before = true): ?LinkedListInterface;
+    public function add(mixed $data, int $index = 0, Order $order = Order::Asc, bool $before = true): LinkedListInterface;
 
     /**
-     * Deletes $index param from LinkedList.
+     * Deletes the element at the specified index.
      *
-     * @param int $index
-     * @param int $order
-     *
-     * @return LinkedListInterface
+     * @throws LinkedListNodeNotFound
      */
-    public function delete(int $index, int $order = LinkedList::ASC): LinkedListInterface;
+    public function delete(int $index, Order $order = Order::Asc): LinkedListInterface;
 
     /**
-     * Adds element in front of the LinkedList.
-     *
-     * @param $data
-     *
-     * @return LinkedListInterface
+     * Adds an element in front of the LinkedList.
      */
-    public function addFirst($data): LinkedListInterface;
+    public function addFirst(mixed $data): LinkedListInterface;
 
     /**
-     * Deletes element from the front of the LinkedList.
+     * Deletes the element from the front of the LinkedList.
      *
-     * @return LinkedListInterface
+     * @throws LinkedListNodeNotFound
      */
     public function deleteFirst(): LinkedListInterface;
 
     /**
      * Adds an element in the back of the LinkedList.
-     *
-     * @param $data
-     *
-     * @return LinkedListInterface
      */
-    public function addLast($data): LinkedListInterface;
+    public function addLast(mixed $data): LinkedListInterface;
 
     /**
-     * Deletes an element from the back of the LinkedList.
+     * Deletes the element from the back of the LinkedList.
      *
-     * @return LinkedListInterface
+     * @throws LinkedListNodeNotFound
      */
     public function deleteLast(): LinkedListInterface;
 
     /**
-     * Returns element of the LinkedList or null if not found based on specified index & order.
+     * Returns the node at the specified index.
      *
-     * @param int $index
-     * @param int $order
-     *
-     * @return ListNode|null
+     * @throws LinkedListNodeNotFound
      */
-    public function find(int $index = 0, int $order = LinkedList::ASC): ?ListNode;
+    public function find(int $index = 0, Order $order = Order::Asc): ListNode;
 
     /**
-     * Returns all the elements of the LinkedList as an array.
+     * Returns the data of all the elements, keyed by the order in which they were added.
      *
-     * @param int $order
-     *
-     * @return array
+     * @return array<int, mixed>
      */
-    public function getAll(int $order = LinkedList::ASC): array;
+    public function getAll(Order $order = Order::Asc): array;
 }

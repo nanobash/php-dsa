@@ -7,9 +7,9 @@ namespace Nanobash\DataStructures\Test;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Nanobash\DataStructures\Exceptions\LinkedListNodeNotFound;
-use Nanobash\DataStructures\Interfaces\LinkedListInterface;
 use Nanobash\DataStructures\LinkedList;
 use Nanobash\DataStructures\ListNode;
+use Nanobash\DataStructures\Order;
 
 class LinkedListTest extends TestCase
 {
@@ -77,7 +77,7 @@ class LinkedListTest extends TestCase
             8 => "singly",
             2 => "map",
             5 => "linkedList",
-        ], $this->linkedList->getAll(LinkedListInterface::ASC));
+        ], $this->linkedList->getAll(Order::Asc));
 
         $this->assertSame([
             5 => "linkedList",
@@ -90,7 +90,7 @@ class LinkedListTest extends TestCase
             4 => "stack",
             7 => "doubly",
             6 => "heaps",
-        ], $this->linkedList->getAll(LinkedListInterface::DESC));
+        ], $this->linkedList->getAll(Order::Desc));
 
         $this->assertNotNull($this->linkedList->getHead());
         $this->assertNotNull($this->linkedList->getTail());
@@ -110,8 +110,8 @@ class LinkedListTest extends TestCase
             ->getNext()
             ->getOrderIndex()
         );
-        $this->assertSame("hashMap", $this->linkedList->find(3, LinkedListInterface::ASC)->getData());
-        $this->assertSame("map", $this->linkedList->find(1, LinkedListInterface::DESC)->getData());
+        $this->assertSame("hashMap", $this->linkedList->find(3, Order::Asc)->getData());
+        $this->assertSame("map", $this->linkedList->find(1, Order::Desc)->getData());
     }
 
     /**
@@ -426,7 +426,7 @@ class LinkedListTest extends TestCase
     {
         $this->linkedList->addLast("a")->addLast("b");
 
-        $this->linkedList->add("new", 1, LinkedListInterface::ASC, false);
+        $this->linkedList->add("new", 1, Order::Asc, false);
 
         $this->assertListContains(["a", "b", "new"]);
     }
@@ -435,7 +435,7 @@ class LinkedListTest extends TestCase
      * @param string[] $expected
      */
     #[DataProvider('deleteProvider')]
-    public function testDelete(int $index, int $order, array $expected): void
+    public function testDelete(int $index, Order $order, array $expected): void
     {
         $this->linkedList->addLast("a")->addLast("b")->addLast("c");
 
@@ -447,11 +447,11 @@ class LinkedListTest extends TestCase
     public static function deleteProvider(): array
     {
         return [
-            "head" => [0, LinkedListInterface::ASC, ["b", "c"]],
-            "middle" => [1, LinkedListInterface::ASC, ["a", "c"]],
-            "tail" => [2, LinkedListInterface::ASC, ["a", "b"]],
-            "tail in descending order" => [0, LinkedListInterface::DESC, ["a", "b"]],
-            "head in descending order" => [2, LinkedListInterface::DESC, ["b", "c"]],
+            "head" => [0, Order::Asc, ["b", "c"]],
+            "middle" => [1, Order::Asc, ["a", "c"]],
+            "tail" => [2, Order::Asc, ["a", "b"]],
+            "tail in descending order" => [0, Order::Desc, ["a", "b"]],
+            "head in descending order" => [2, Order::Desc, ["b", "c"]],
         ];
     }
 
@@ -535,8 +535,8 @@ class LinkedListTest extends TestCase
      */
     private function assertListContains(array $expected): void
     {
-        $this->assertSame($expected, array_values($this->linkedList->getAll(LinkedListInterface::ASC)));
-        $this->assertSame(array_reverse($expected), array_values($this->linkedList->getAll(LinkedListInterface::DESC)));
+        $this->assertSame($expected, array_values($this->linkedList->getAll(Order::Asc)));
+        $this->assertSame(array_reverse($expected), array_values($this->linkedList->getAll(Order::Desc)));
         $this->assertSame($expected[0] ?? null, $this->linkedList->getHead()?->getData());
         $this->assertSame($expected[count($expected) - 1] ?? null, $this->linkedList->getTail()?->getData());
         $this->assertSame(count($expected), $this->linkedList->count());
@@ -552,10 +552,10 @@ class LinkedListTest extends TestCase
             ->addFirst("stack")
             ->addLast("linkedList")
             ->addFirst("heaps")
-            ->add("doubly", 1, LinkedListInterface::ASC, true)
-            ->add("singly", 4, LinkedListInterface::ASC, false)
-            ->add("binary", 2, LinkedListInterface::DESC, true)
-            ->add("queue", 5, LinkedListInterface::DESC, false)
+            ->add("doubly", 1, Order::Asc, true)
+            ->add("singly", 4, Order::Asc, false)
+            ->add("binary", 2, Order::Desc, true)
+            ->add("queue", 5, Order::Desc, false)
         ;
     }
 }

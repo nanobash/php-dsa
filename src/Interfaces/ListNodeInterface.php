@@ -10,9 +10,9 @@ interface ListNodeInterface
 {
     public function getOrderIndex(): int;
 
-    public function getData();
+    public function getData(): mixed;
 
-    public function setData($data): ListNode;
+    public function setData(mixed $data): ListNode;
 
     public function getNext(): ?ListNode;
 

@@ -8,99 +8,60 @@ use Nanobash\DataStructures\Interfaces\ListNodeInterface;
 
 class ListNode implements ListNodeInterface
 {
-    /** @var mixed|null */
-    private $data = null;
+    private mixed $data;
 
-    /** @var ListNode|null */
-    private $next = null;
+    private ?ListNode $next = null;
 
-    /** @var ListNode|null */
-    private $previous = null;
+    private ?ListNode $previous = null;
 
-    /** @var int|null */
-    private $orderIndex = 1;
+    private int $orderIndex = 1;
 
-    /**
-     * @param mixed $data
-     */
-    public function __construct($data)
+    public function __construct(mixed $data)
     {
         $this->setData($data);
     }
 
-    /**
-     * @return mixed
-     */
-    public function getData()
+    public function getData(): mixed
     {
         return $this->data;
     }
 
-    /**
-     * @param null $data
-     *
-     * @return $this
-     */
-    public function setData($data): ListNode
+    public function setData(mixed $data): ListNode
     {
         $this->data = $data;
 
         return $this;
     }
 
-    /**
-     * @return ListNode|null
-     */
     public function getNext(): ?ListNode
     {
         return $this->next;
     }
 
-    /**
-     * @return ListNode|null
-     */
     public function getPrevious(): ?ListNode
     {
         return $this->previous;
     }
 
-    /**
-     * @return int|null
-     */
     public function getOrderIndex(): int
     {
         return $this->orderIndex;
     }
 
-    /**
-     * @param ListNode|null $listNode
-     *
-     * @return ListNode
-     */
-    protected function setNext(?ListNode $listNode): ?ListNode
+    protected function setNext(?ListNode $listNode): ListNode
     {
         $this->next = $listNode;
 
         return $this;
     }
 
-    /**
-     * @param ListNode|null $listNode
-     *
-     * @return ListNode
-     */
-    protected function setPrevious(?ListNode $listNode): ?ListNode
+    protected function setPrevious(?ListNode $listNode): ListNode
     {
         $this->previous = $listNode;
 
         return $this;
     }
 
-    /**
-     * @param int $orderIndex
-     *
-     * @return ListNode
-     */
     protected function setOrderIndex(int $orderIndex): ListNode
     {
         $this->orderIndex = $orderIndex;
@@ -110,8 +71,6 @@ class ListNode implements ListNodeInterface
 
     /**
      * Increases order index of the linkedList element.
-     *
-     * @return ListNode
      */
     protected function increaseOrderIndex(): ListNode
     {
