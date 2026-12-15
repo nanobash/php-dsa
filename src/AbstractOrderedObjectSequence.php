@@ -13,7 +13,7 @@ abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSeq
 
     public function __construct(array $items = [])
     {
-        $this->items = $items;
+        $this->items = array_values($items);
     }
 
     /**
@@ -29,7 +29,7 @@ abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSeq
      */
     public function setSequenceItems(array $items): AbstractOrderedObjectSequenceInterface
     {
-        $this->items = array_merge($this->items, $items);
+        $this->items = array_merge($this->items, array_values($items));
 
         return $this;
     }

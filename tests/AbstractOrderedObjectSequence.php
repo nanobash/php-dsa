@@ -31,6 +31,21 @@ class AbstractOrderedObjectSequence extends TestCase
         $this->assertNotTrue($this->seriesOfOrderedObjects->isEmpty(), "The ordered objects sequence is not empty!");
     }
 
+    public function testAddingItemsIgnoresTheirKeys(): void
+    {
+        $this->seriesOfOrderedObjects->setSequenceItems(["a" => "foo", "b" => "bar"]);
+        $this->seriesOfOrderedObjects->setSequenceItems(["a" => "new"]);
+
+        $this->assertSame(["foo", "bar", "new"], $this->seriesOfOrderedObjects->getSequenceItems());
+    }
+
+    public function testConstructorIgnoresKeys(): void
+    {
+        $sequence = new ($this->seriesOfOrderedObjects::class)(["a" => "foo", 7 => "bar"]);
+
+        $this->assertSame(["foo", "bar"], $sequence->getSequenceItems());
+    }
+
     public function testEmpty(): void
     {
         $this->assertTrue($this->seriesOfOrderedObjects->isEmpty(), "The ordered object sequence is not empty!");
