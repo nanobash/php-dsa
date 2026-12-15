@@ -7,7 +7,7 @@ namespace ProjectX\DataStructure\Interfaces;
 interface AbstractOrderedObjectSequenceInterface
 {
     /**
-     * Returns item from the end of the stack without popping it off.
+     * Returns the next item to be removed, without removing it, or null if there are none.
      *
      * @return mixed
      */

@@ -33,7 +33,7 @@ class QueueTest extends AbstractOrderedObjectSequence
         $this->seriesOfOrderedObjects = new Queue($args);
 
         $this->assertNotEmpty($this->seriesOfOrderedObjects->getSequenceItems(), "The seriesOfOrderedObjects is empty!");
-        $this->assertSame($args[count($args) - 1], $this->seriesOfOrderedObjects->peek(), "The peek method does not return a correct item!");
+        $this->assertSame($args[0], $this->seriesOfOrderedObjects->peek(), "The peek method does not return a correct item!");
         $this->assertSame(count($args), $this->seriesOfOrderedObjects->count(), "The items quantity does not match");
 
         $this->seriesOfOrderedObjects->dequeue();
@@ -66,6 +66,36 @@ class QueueTest extends AbstractOrderedObjectSequence
 
         $this->assertSame($args, $this->seriesOfOrderedObjects->getSequenceItems(), "The stack does not contain all data!");
         $this->assertSame(count($args), $this->seriesOfOrderedObjects->count(), "Elements quantity of the stack should be: " . count($args));
+    }
+
+    public function testPeekReturnsTheNextItemToDequeue(): void
+    {
+        $this->seriesOfOrderedObjects->enqueue("foo")->enqueue("bar");
+
+        $this->assertSame("foo", $this->seriesOfOrderedObjects->peek());
+        $this->assertSame("foo", $this->seriesOfOrderedObjects->dequeue());
+        $this->assertSame("bar", $this->seriesOfOrderedObjects->peek());
+    }
+
+    public function testPeekAfterUnsettingTheFirstItem(): void
+    {
+        $this->seriesOfOrderedObjects->enqueue("foo")->enqueue("bar");
+
+        unset($this->seriesOfOrderedObjects[0]);
+
+        $this->assertSame("bar", $this->seriesOfOrderedObjects->peek());
+    }
+
+    public function testDequeueOnEmptyQueueKeepsItUsable(): void
+    {
+        $this->seriesOfOrderedObjects->dequeue();
+
+        $this->assertCount(0, $this->seriesOfOrderedObjects);
+
+        $this->seriesOfOrderedObjects->enqueue("foo");
+
+        $this->assertCount(1, $this->seriesOfOrderedObjects);
+        $this->assertSame("foo", $this->seriesOfOrderedObjects->peek());
     }
 
     public function testDequeueReturnsNull(): void

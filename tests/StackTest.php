@@ -68,6 +68,45 @@ class StackTest extends AbstractOrderedObjectSequence
         $this->assertSame(count($args), $this->seriesOfOrderedObjects->count(), "Elements quantity of the stack should be: " . count($args));
     }
 
+    public function testPeekReturnsTheNextItemToPop(): void
+    {
+        $this->seriesOfOrderedObjects->push("foo")->push("bar");
+
+        $this->assertSame("bar", $this->seriesOfOrderedObjects->peek());
+        $this->assertSame("bar", $this->seriesOfOrderedObjects->pop());
+        $this->assertSame("foo", $this->seriesOfOrderedObjects->peek());
+    }
+
+    public function testPeekAfterUnsettingTheLastItem(): void
+    {
+        $this->seriesOfOrderedObjects->push("foo")->push("bar");
+
+        unset($this->seriesOfOrderedObjects[1]);
+
+        $this->assertSame("foo", $this->seriesOfOrderedObjects->peek());
+    }
+
+    public function testPopOnEmptyStackKeepsItUsable(): void
+    {
+        $this->seriesOfOrderedObjects->pop();
+
+        $this->assertCount(0, $this->seriesOfOrderedObjects);
+
+        $this->seriesOfOrderedObjects->push("foo");
+
+        $this->assertCount(1, $this->seriesOfOrderedObjects);
+        $this->assertSame("foo", $this->seriesOfOrderedObjects->peek());
+    }
+
+    public function testLifoGeneratorDoesNotChangeTheStack(): void
+    {
+        $this->seriesOfOrderedObjects->push("foo")->push("bar");
+
+        $this->assertSame(["bar", "foo"], iterator_to_array($this->seriesOfOrderedObjects->lifoGenerator()));
+        $this->assertSame(["bar", "foo"], iterator_to_array($this->seriesOfOrderedObjects->lifoGenerator()));
+        $this->assertSame("bar", $this->seriesOfOrderedObjects->pop());
+    }
+
     public function testPopReturnsNull(): void
     {
         $this->assertNull($this->seriesOfOrderedObjects->pop(), "The stack does not return null!");
