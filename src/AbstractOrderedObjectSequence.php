@@ -7,25 +7,17 @@ namespace Nanobash\DataStructures;
 use Countable;
 use Nanobash\DataStructures\Interfaces\AbstractOrderedObjectSequenceInterface;
 
+/**
+ * Shared behavior of Stack and Queue. Each of them chooses how to store its items.
+ */
 abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSequenceInterface, Countable
 {
-    /** @var list<mixed> */
-    protected array $items;
-
     /**
      * @param array<mixed> $items
      */
     public function __construct(array $items = [])
     {
-        $this->items = array_values($items);
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function getSequenceItems(): array
-    {
-        return $this->items;
+        $this->addItems($items);
     }
 
     /**
@@ -33,7 +25,9 @@ abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSeq
      */
     public function addItems(array $items): AbstractOrderedObjectSequenceInterface
     {
-        $this->items = array_merge($this->items, array_values($items));
+        foreach ($items as $item) {
+            $this->append($item);
+        }
 
         return $this;
     }
@@ -43,14 +37,11 @@ abstract class AbstractOrderedObjectSequence implements AbstractOrderedObjectSeq
      */
     public function isEmpty(): bool
     {
-        return [] === $this->items;
+        return 0 === $this->count();
     }
 
     /**
-     * @inheritDoc
+     * Adds a single item to the end.
      */
-    public function count(): int
-    {
-        return count($this->items);
-    }
+    abstract protected function append(mixed $item): void;
 }

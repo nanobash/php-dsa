@@ -89,6 +89,16 @@ class QueueTest extends AbstractOrderedObjectSequence
         $this->assertSame("foo", $this->seriesOfOrderedObjects->peek());
     }
 
+    public function testLongQueueCanBeSerialized(): void
+    {
+        $items = range(1, 100_000);
+
+        $copy = unserialize(serialize(new Queue($items)));
+
+        $this->assertSame($items, $copy->getSequenceItems());
+        $this->assertSame(1, $copy->dequeue());
+    }
+
     public function testDequeueReturnsNull(): void
     {
         $this->assertNull($this->seriesOfOrderedObjects->dequeue(), "The stack does not return null!");

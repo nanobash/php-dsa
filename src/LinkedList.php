@@ -28,6 +28,33 @@ class LinkedList implements LinkedListInterface, Stringable
         }
     }
 
+    /**
+     * Copies the nodes, so that changing the clone does not affect the original.
+     */
+    public function __clone(): void
+    {
+        $node = $this->head;
+        $previous = null;
+        $this->head = null;
+
+        while (null !== $node) {
+            $copy = new ListNode($node->getData());
+            $copy->setOrderIndex($node->getOrderIndex());
+            $copy->setPrevious($previous);
+
+            if (null !== $previous) {
+                $previous->setNext($copy);
+            } else {
+                $this->head = $copy;
+            }
+
+            $previous = $copy;
+            $node = $node->getNext();
+        }
+
+        $this->tail = $previous;
+    }
+
     public function __toString(): string
     {
         $fmt = '';

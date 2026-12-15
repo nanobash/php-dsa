@@ -505,6 +505,23 @@ class LinkedListTest extends TestCase
         ];
     }
 
+    public function testCloneIsIndependent(): void
+    {
+        $this->linkedList->addLast("b")->addFirst("a")->addLast("c");
+
+        $original = $this->linkedList;
+        $all = $original->getAll();
+
+        $this->linkedList = clone $original;
+        $this->assertSame($all, $this->linkedList->getAll());
+
+        $this->linkedList->deleteFirst()->addLast("d");
+        $this->assertListContains(["b", "c", "d"]);
+
+        $this->linkedList = $original;
+        $this->assertListContains(["a", "b", "c"]);
+    }
+
     public function testGetAllForEmpty()
     {
         $this->assertEmpty($this->linkedList->getAll());

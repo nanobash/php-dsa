@@ -21,12 +21,15 @@ use Nanobash\DataStructures\Interfaces\StackInterface;
  */
 class Stack extends AbstractOrderedObjectSequence implements StackInterface
 {
+    /** @var list<mixed> */
+    private array $items = [];
+
     /**
      * @inheritDoc
      */
     public function push(mixed $item): StackInterface
     {
-        $this->items[] = $item;
+        $this->append($item);
 
         return $this;
     }
@@ -55,5 +58,26 @@ class Stack extends AbstractOrderedObjectSequence implements StackInterface
         foreach (array_reverse($this->items) as $item) {
             yield $item;
         }
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getSequenceItems(): array
+    {
+        return $this->items;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function count(): int
+    {
+        return count($this->items);
+    }
+
+    protected function append(mixed $item): void
+    {
+        $this->items[] = $item;
     }
 }

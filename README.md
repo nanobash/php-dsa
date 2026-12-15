@@ -9,7 +9,7 @@ Classic data structures written in modern PHP, with strict types, no runtime dep
 | Structure | Description |
 |---|---|
 | [`Stack`](src/Stack.php) | Last in, first out (LIFO) |
-| [`Queue`](src/Queue.php) | First in, first out (FIFO) |
+| [`Queue`](src/Queue.php) | First in, first out (FIFO), built on `LinkedList` |
 | [`LinkedList`](src/LinkedList.php) | Doubly linked list, readable from either end |
 
 ## Getting started
@@ -91,12 +91,15 @@ array_values($list->getAll(Order::Desc));  // ['e', 'd', 'c', 'b']
 | Add at the end | `push` O(1) | `enqueue` O(1) | `addLast` O(1) |
 | Add at the front | – | – | `addFirst` O(1) |
 | Remove from the end | `pop` O(1) | – | `deleteLast` O(1) |
-| Remove from the front | – | `dequeue` O(n) | `deleteFirst` O(1) |
+| Remove from the front | – | `dequeue` O(1) | `deleteFirst` O(1) |
 | Read the next item | `peek` O(1) | `peek` O(1) | – |
 | Find, add or delete by index | – | – | O(n) |
 | Count | O(1) | O(1) | O(1) |
 
-Adding to a `Stack` or `Queue` is amortized O(1), because PHP sometimes has to grow the array behind it. `dequeue` is O(n) because PHP reindexes that array after removing the first item.
+- `Stack` stores its items in an array. `push` is amortized O(1), because PHP sometimes has to grow that array.
+- `Queue` stores its items in a `LinkedList`. Removing the first item from an array is O(n), because PHP moves all the others down by one. The tradeoff is more memory, since every item needs its own node.
+
+Compare the contents of two queues or lists with `getSequenceItems()` or `getAll()`, not `==`. PHP can't compare objects that link to each other in both directions.
 
 ## Design
 
@@ -106,20 +109,21 @@ classDiagram
 
     class AbstractOrderedObjectSequence {
         <<abstract>>
-        #array items
         +peek()* mixed
         +addItems(array items)
-        +getSequenceItems() array
+        +getSequenceItems()* array
         +isEmpty() bool
-        +count() int
+        +count()* int
     }
     class Stack {
+        -array items
         +push(mixed item)
         +pop() mixed
         +peek() mixed
         +lifoGenerator() Generator
     }
     class Queue {
+        -LinkedList items
         +enqueue(mixed item)
         +dequeue() mixed
         +peek() mixed
@@ -154,6 +158,7 @@ classDiagram
 
     AbstractOrderedObjectSequence <|-- Stack
     AbstractOrderedObjectSequence <|-- Queue
+    Queue *-- LinkedList : stores items in
     LinkedList o-- ListNode : contains
     LinkedList ..> Order : uses
 ```
